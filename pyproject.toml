@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "airflow-mcp-ponder"
-version = "0.2.0"
+version = "0.2.1"
 description = "An MCP server for Apache Airflow that enables non-technical users to interact with Apache Airflow workflows through natural language."
 license = "MIT"
 authors = ["Ponder"]
@@ -8,7 +8,8 @@ readme = "README.md"
 
 [tool.poetry.dependencies]
 python = "^3.10"
-mcp = {extras = ["cli"], version = "<2.0"}
+mcp = {extras = ["cli"], version = ">=1.23.0,<2.0"}
+anyio = ">=4.14.2"
 httpx = "<=0.28.1"
 fastapi = "<=0.115.12"
 uvicorn = "<=0.34.3"
