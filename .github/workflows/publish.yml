@@ -53,16 +53,18 @@ jobs:
         name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
       -
-        name: Generate timestamp
-        id: timestamp
-        run: echo "timestamp=$(date +%s)" >> $GITHUB_OUTPUT
+        name: Get version
+        id: version
+        run: |
+          pip install -q poetry
+          echo "version=$(poetry version -s)" >> $GITHUB_OUTPUT
       -
         name: Build and push
         uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: pondered/airflow-mcp:latest,pondered/airflow-mcp:${{ steps.timestamp.outputs.timestamp }}
+          tags: pondered/airflow-mcp:latest,pondered/airflow-mcp:${{ steps.version.outputs.version }}
           platforms: linux/amd64,linux/arm64
 
   publish_mcp_library:
