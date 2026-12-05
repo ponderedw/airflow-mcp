@@ -18,6 +18,8 @@ COPY airflow_mcp_ponder ./airflow_mcp_ponder
 # Install dependencies
 RUN poetry install
 
+RUN useradd --no-create-home --shell /bin/false appuser
+USER appuser
 
 EXPOSE 8000
 
